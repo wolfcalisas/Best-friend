@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALISAS & DIDY KHAN - Gaming & Computers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header na Navigation */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .logo span {
+            color: #ffd700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ffd700;
+        }
+
+        .cart-icon {
+            background: #ffd700;
+            color: #1e3c72;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 70px;
+        }
+
+        /* Hero Section - BACKGROUND YA MWANZO */
+        #home {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Background haibadiliki wanapo-scroll */
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .btn {
+            background: #ffd700;
+            color: #1e3c72;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(255,215,0,0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255,215,0,0.4);
+        }
+
+        /* Sections - BACKGROUND YA MWANZO KWA SEHEMU ZOTE */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Sehemu ya kategoria irudi white */
+        #categories {
+            background: white !important;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #ffd700; /* Rangi ya manjano kwa contrast */
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #ffd700;
+            margin: 0.5rem auto;
+        }
+
+        /* Product Categories */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .category-card h3 {
+            padding: 1rem;
+            text-align: center;
+            color: #1e3c72;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+            color: #1e3c72;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: #e74c3c;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .add-to-cart {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #229954;
+        }
+
+        /* About Section */
+        .about-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            color: white; /* Maandishi meupe kwa background ya giza */
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .company-name {
+            font-size: 1.5rem;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .contact-item h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+        }
+
+        .cart-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close-cart {
+            float: right;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #e74c3c;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        footer .company-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #1e3c72;
+                display: none;
+                padding: 1rem;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">CALISAS <span>&</span> DIDY KHAN</div>
+            <ul id="navMenu">
+                <li><a href="#home">Nyumbani</a></li>
+                <li><a href="#laptops">Laptop</a></li>
+                <li><a href="#computers">Kompyuta</a></li>
+                <li><a href="#gaming">Gaming & PSP</a></li>
+                <li><a href="#about">Kuhusu</a></li>
+                <li><a href="#contact">Mawasiliano</a></li>
+                <li><a class="cart-icon" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home">
+            <div class="hero-content">
+                <h1>CALISAS & DIDY KHAN & MR. NOONE LIMITED</h1>
+                <p>Duka lako la kuaminika la vifaa vya kompyuta na gaming</p>
+                <a href="#laptops" class="btn">Tazama Bidhaa Zetu</a>
+            </div>
+        </section>
+
+        <!-- Product Categories - Hii itaonyesha nyeupe -->
+        <section id="categories" style="background: white !important;">
+            <h2 style="color: #1e3c72;">Kategoria za Bidhaa</h2>
+            <div class="categories">
+                <div class="category-card" onclick="scrollToSection('laptops')">
+                    <img src="https://images.pexels.com/photos/7974/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=600" alt="Laptops">
+                    <h3>Laptop</h3>
+                </div>
+                <div class="category-card" onclick="scrollToSection('computers')">
+                    <img src="https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Computers">
+                    <h3>Kompyuta Desktop</h3>
+                </div>
+                <div class="category-card" onclick="scrollToSection('gaming')">
+                    <img src="https://images.pexels.com/photos/442576/pexels-photo-442576.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gaming">
+                    <h3>Vifaa vya Gaming</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Laptops Section -->
+        <section id="laptops">
+            <h2>Laptop</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.pexels.com/photos/2047905/pexels-photo-2047905.jpeg?auto=compress&cs=tinysrgb&w=400" alt="HP Laptop">
+                    <div class="product-info">
+                        <h3>HP Pavilion 15</h3>
+                        <p>Intel i5, 8GB RAM, 256GB SSD</p>
+                        <div class="price">TSh 1,200,000</div>
+                        <button class="add-to-cart" onclick="addToCart('HP Pavilion 15', 1200000)">Ongeza kwenye Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.pexels.com/photos/393047/pexels-photo-393047.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Dell Laptop">
+                    <div class="product-info">
+                        <h3>Dell Inspiron 14</h3>
+                        <p>Intel i7, 16GB RAM, 512GB SSD</p>
+                        <div class="price">TSh 1,800,000</div>
+                        <button class="add-to-cart" onclick="addToCart('Dell Inspiron 14', 1800000)">Ongeza kwenye Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.pexels.com/photos/2528118/pexels-photo-2528118.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Lenovo Laptop">
+                    <div class="product-info">
+                        <h3>Lenovo ThinkPad</h3>
+                        <p>AMD Ryzen 5, 8GB RAM, 1TB HDD</p>
+                        <div class="price">TSh 1,500,000</div>
+                        <button class="add-to-cart" onclick="addToCart('Lenovo ThinkPad', 1500000)">Ongeza kwenye Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.pexels.com/photos/434346/pexels-photo-434346.jpeg?auto=compress&cs=tinysrgb&w=400" alt="MacBook">
+                    <div class="product-info">
+                        <h3>MacBook Air M1</h3>
+                        <p>Apple M1, 8GB RAM, 256GB SSD</p>
+                        <div class="price">TSh 2,500,000</div>
+                        <button class="add-to-cart" onclick="addToCart('MacBook Air M1', 2500000)">Ongeza kwenye Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Computers Section -->
+        <section id="computers">
+            <h2>Kompyuta Desktop</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Gaming Desktop">
+                    <div class="product-info">
+                        <h3>Desktop Gaming RGB</h3>
+                        <p>Intel i7, RTX 3060, 16GB RAM</p>
+                        <div class="price">TSh 3,200,000</div>
+                        <button class="add-to-cart" onclick="addToCart('Desktop Gaming RGB', 3200000)">Ongeza kwenye Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.pexels.com/photos/2582943/pexels-photo-2582943.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Office Desktop">
+                    <div class="product-info">
+                        <h3>Desktop Office Pro</h3>
+                        <p>Intel i5, 8GB RAM, 1TB HDD</p>
+                        <div class="price">TSh 1,000,000</div>
+                        <button class="add-to-cart" onclick="addToCart('Desktop Office Pro', 1000000)">Ongeza kwenye Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.pexels.com/photos/1029757/pexels-photo-1029757.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Alienware">
+                    <div class="product-info">
+                        <h3>Alienware Aurora</h3>
+                        <p>Intel i9, RTX 4080, 32GB RAM</p>
+                        <div class="price">TSh 6,500,000</div>
+                        <button class="add-to-cart" onclick="addToCart('Alienware Aurora', 6500000)">Ongeza kwenye Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gaming Section -->
+        <section id="gaming">
+            <h2>Vifaa vya Gaming & PSP</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.pexels.com/photos/4219930/pexels-photo-4219930.jpeg?auto=compress&cs=tinysrgb&w=400" alt="PS5">
+                    <div class="product-info">
+                        <h3>PlayStation 5</h3>
+                        <p>Console mpya kabisa, 1TB SSD</p>
+                        <div class="price">TSh 1,800,000</div>
+                        <button class="add-to-cart" onclick="addToCart('PlayStation 5', 1800000)">Ongeza kwenye Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&w=400" alt="PS4">
+                    <div class="product-info">
+                        <h3>PlayStation 4 Pro</h3>
+                        <p>1TB, controllers 2</p>
+                        <div class="price">TSh 900,000</div>
+                        <button class="add-to-cart" onclick="addToCart('PlayStation 4 Pro', 900000)">Ongeza kwenye Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.pexels.com/photos/6422283/pexels-photo-6422283.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Xbox">
+                    <div class="product-info">
+                        <h3>Xbox Series X</h3>
+                        <p>Console powerful zaidi, 1TB SSD</p>
+                        <div class="price">TSh 1,700,000</div>
+                        <button class="add-to-cart" onclick="addToCart('Xbox Series X', 1700000)">Ongeza kwenye Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.pexels.com/photos/194511/pexels-photo-194511.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Controller">
+                    <div class="product-info">
+                        <h3>Xbox Wireless Controller</h3>
+                        <p>Controller ya wireless, rechargeable</p>
+                        <div class="price">TSh 85,000</div>
+                        <button class="add-to-cart" onclick="addToCart('Xbox Wireless Controller', 85000)">Ongeza kwenye Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.pexels.com/photos/163036/mario-luigi-yoschi-figures-163036.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Gaming Kit">
+                    <div class="product-info">
+                        <h3>Gaming Headset RGB</h3>
+                        <p>Headset na mic, surround sound</p>
+                        <div class="price">TSh 120,000</div>
+                        <button class="add-to-cart" onclick="addToCart('Gaming Headset RGB', 120000)">Ongeza kwenye Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.pexels.com/photos/276517/pexels-photo-276517.jpeg?auto=compress&cs=tinysrgb&w=400" alt="PSP">
+                    <div class="product-info">
+                        <h3>PSP Portable</h3>
+                        <p>Handheld gaming, battery ya masaa 8</p>
+                        <div class="price">TSh 250,000</div>
+                        <button class="add-to-cart" onclick="addToCart('PSP Portable', 250000)">Ongeza kwenye Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>Kuhusu Sisi</h2>
+            <div class="about-content">
+                <p><span class="company-name">CALISAS & DIDY KHAN & MR. NOONE LIMITED</span> ni duka lako kuu la vifaa vya teknolojia na gaming.</p>
+                <p>Tunapatikana na bidhaa mbalimbali za kisasa zikiwemo laptop, kompyuta desktop, vifaa vya gaming, PlayStation, PSP, na michezo yote ya kifahari.</p>
+                <p>Lengo letu ni kutoa bidhaa za ubora wa hali ya juu kwa bei nafuu zaidi ya soko, pamoja na huduma bora baada ya mauzo.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Mawasiliano</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📍 Anwani</h3>
+                    <p>Mahakama Road, Plot 45<br>Mwanza, Tanzania</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📞 Simu</h3>
+                    <p>+255 742 123 456<br>+255 683 987 654</p>
+                </div>
+                <div class="contact-item">
+                    <h3>✉️ Barua Pepe</h3>
+                    <p>info@calisasdidykhan.co.tz</p>
+                </div>
+                <div class="contact-item">
+                    <h3>🕒 Saa za Biashara</h3>
+                    <p>Jumamosi - Jumapili: 8:00 - 20:00<br>Jumatatu - Ijumaa: 8:00 - 18:00</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-content">
+            <span class="close-cart" onclick="closeCart()">&times;</span>
+            <h2>🛒 Cart Yako</h2>
+            <div id="cartItems">
+                <p style="text-align: center; color: #999;">Cart yako haijajazwa</p>
+            </div>
+            <div id="cartTotal" style="margin-top: 1rem; font-size: 1.5rem; font-weight: bold; text-align: right;"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p class="company-name">CALISAS & DIDY KHAN & MR. NOONE LIMITED</p>
+        <p>&copy; 2025 Haki zote zimehifadhiwa.</p>
+    </footer>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+
+        function addToCart(productName, price) {
+            cart.push({ name: productName, price: price });
+            updateCartCount();
+            alert(productName + ' imeongezwa kwenye cart!');
+        }
+
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        function openCart() {
+            const cartModal = document.getElementById('cartModal');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #999;">Cart yako haijajazwa</p>';
+                cartTotal.innerHTML = '';
+            } else {
+                let itemsHTML = '';
+                let total = 0;
+                
+                cart.forEach((item, index) => {
+                    itemsHTML += `
+                        <div style="padding: 1rem; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong>${item.name}</strong>
+                                <div style="color: #e74c3c;">TSh ${item.price.toLocaleString()}</div>
+                            </div>
+                            <button onclick="removeFromCart(${index})" style="background: #e74c3c; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Ondoa</button>
+                        </div>
+                    `;
+                    total += item.price;
+                });
+                
+                cartItems.innerHTML = itemsHTML;
+                cartTotal.innerHTML = `Jumla: TSh ${total.toLocaleString()}`;
+            }
+            
+            cartModal.style.display = 'block';
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartCount();
+            openCart();
+        }
+
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Close cart when clicking outside
+        window.onclick = function(event) {
+            const cartModal = document.getElementById('cartModal');
+            if (event.target === cartModal) {
+                closeCart();
+            }
+        }
+    </script>
+</body>
+</html>
